@@ -2,6 +2,8 @@
 
 Bienvenido a **YeahShirts**, una tienda online desarrollada como parte de mi preparación profesional como **Front-End Developer**. Este proyecto combina diseño visual, funcionalidad real y branding auténtico, todo construido desde cero con tecnologías modernas y una estética que refleja mi identidad: **geek, gamer, anime y rock**.
 
+PREVIEW:  https://yeahshirtsshop.netlify.app/
+
 ---
 
 ## Idea Principal
