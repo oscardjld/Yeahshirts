@@ -4,54 +4,54 @@ import CartFooter from '../components/CartFooter';
 
 function Cart() {
     const { cartItems, removeFromCart, isCartOpen, closeCart } = useContext(CartContext);
-
     const total = cartItems.reduce((acc, item) => acc + item.price * item.cantidad, 0);
 
     if (!isCartOpen) return null;
 
     return (
-        <div className="cart-overlay">
-        <div className="cart-panel bg-dark text-light d-flex flex-column">
+        <div className="fixed inset-0 z-50 flex justify-end pointer-events-none">
+        
+        <div
+            className="absolute inset-0 bg-black bg-opacity-80 lg:hidden pt-16 pointer-events-auto"
+            onClick={closeCart}
+        ></div>
+
+        {/* Panel del carrito */}
+        <div className="w-full max-w-md h-screen bg-black/80 backdrop-blur-md text-white flex flex-col relative z-10 pointer-events-auto">
             {/* Header */}
-            <div className="cart-header p-4 border-bottom border-secondary">
-            <div className="d-flex justify-content-between align-items-center">
-                <h2 className="mb-0">Tu carrito</h2>
-                <button className="btn btn-outline-light" onClick={closeCart}>✕</button>
-            </div>
+            <div className="p-4 border-b border-gray-700 flex justify-between items-center shrink-0">
+            <h2 className="text-xl font-bold">Tu carrito</h2>
+            <button className="text-white hover:text-red-500" onClick={closeCart}>✕</button>
             </div>
 
-            {/* Para el scroll */}
-            <div className="cart-scrollable flex-grow-1 overflow-auto p-4">
+            {/* Scrollable items */}
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
             {cartItems.length === 0 ? (
-                <p className="text-secondary">No hay productos en el carrito.</p>
+                <p className="text-gray-400">No hay productos en el carrito.</p>
             ) : (
-                <div className="row g-4">
-                {cartItems.map((item, index) => (
-                    <div className="col-12" key={index}>
-                    <div className="card bg-secondary text-light">
-                        <div className="card-body d-flex align-items-center justify-content-between">
-                        <div>
-                            <h5 className="card-title mb-1">{item.title}</h5>
-                            <p className="card-text mb-0">
-                            ${item.price} × {item.cantidad}
-                            </p>
-                        </div>
-                        <button
-                            className="btn btn-outline-danger"
-                            onClick={() => removeFromCart(item.id)}
-                        >
-                            Eliminar
-                        </button>
-                        </div>
+                cartItems.map((item) => (
+                <div key={item.id} className="bg-gray-600 p-4 rounded flex justify-between items-center">
+                    <div>
+                    <h5 className="font-semibold">{item.title}</h5>
+                    <p className="text-sm text-gray-300">${item.price} × {item.cantidad}</p>
                     </div>
-                    </div>
-                ))}
+                    <button
+                    className="text-red-400 hover:text-red-600"
+                    onClick={() => removeFromCart(item.id)}
+                    >
+                    Eliminar
+                    </button>
                 </div>
+                ))
             )}
             </div>
 
             {/* Footer fijo */}
-            {cartItems.length > 0 && <CartFooter total={total} />}
+            {cartItems.length > 0 && (
+            <div className="border-t border-gray-700 p-4 shrink-0">
+                <CartFooter total={total} />
+            </div>
+            )}
         </div>
         </div>
     );

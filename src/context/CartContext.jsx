@@ -1,57 +1,32 @@
-import { createContext, useState, useEffect } from 'react';
-import { toast } from 'react-toastify';
+import { createContext, useState } from 'react';
 
 export const CartContext = createContext();
 
 export function CartProvider({ children }) {
-    const [cartItems, setCartItems] = useState(() => {
-        const storedCart = localStorage.getItem('cart');
-        return storedCart ? JSON.parse(storedCart) : [];
-    });
-
+    const [cartItems, setCartItems] = useState([]);
     const [isCartOpen, setIsCartOpen] = useState(false);
 
-    useEffect(() => {
-        localStorage.setItem('cart', JSON.stringify(cartItems));
-    }, [cartItems]);
+    
+
+    const addToCart = (product) => {
+        setCartItems((prev) => {
+        const existing = prev.find((item) => item.id === product.id);
+        if (existing) {
+            return prev.map((item) =>
+            item.id === product.id ? { ...item, cantidad: item.cantidad + 1 } : item
+            );
+        }
+        return [...prev, product];
+        });
+    };
+
+    const removeFromCart = (id) => {
+        setCartItems((prev) => prev.filter((item) => item.id !== id));
+    };
 
     const openCart = () => setIsCartOpen(true);
     const closeCart = () => setIsCartOpen(false);
-
-    // Agregar producto con control de cantidad
-    const addToCart = (product) => {
-        const exists = cartItems.find((item) => item.id === product.id);
-
-        if (exists) {
-        setCartItems((prevItems) =>
-            prevItems.map((item) =>
-            item.id === product.id
-                ? { ...item, cantidad: item.cantidad + 1 }
-                : item
-            )
-        );
-        } else {
-        toast.success(`${product.name} agregado al carrito`);
-        setCartItems((prevItems) => [...prevItems, { ...product, cantidad: 1 }]);
-        }
-
-    openCart(); // para abrir el carrito
-    };
-
-    // Eliminar solo una unidad
-    const removeFromCart = (id) => {
-        setCartItems((prevItems) => {
-        const item = prevItems.find((p) => p.id === id);
-
-        if (item && item.cantidad > 1) {
-            return prevItems.map((p) =>
-            p.id === id ? { ...p, cantidad: p.cantidad - 1 } : p
-            );
-        } else {
-            return prevItems.filter((p) => p.id !== id);
-        }
-        });
-    };
+    const toggleCart = () => setIsCartOpen((prev) => !prev);
 
     return (
         <CartContext.Provider
@@ -62,6 +37,7 @@ export function CartProvider({ children }) {
             isCartOpen,
             openCart,
             closeCart,
+            toggleCart,
         }}
         >
         {children}

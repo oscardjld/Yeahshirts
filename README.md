@@ -1,15 +1,15 @@
 #  YeahShirts — Tienda Online con Estilo Geek & Rock
 
-Bienvenido a **YeahShirts**, una tienda online desarrollada como parte de mi preparación profesional como **Front-End Developer**. Este proyecto combina diseño visual, funcionalidad real y branding auténtico, todo construido desde cero con tecnologías modernas y una estética que refleja mi identidad: **geek, gamer, anime y rock**.
+Bienvenido a **YeahShirts**, una tienda online desarrollada por Russo. Este proyecto combina diseño visual, funcionalidad real y branding auténtico, todo construido desde cero con tecnologías modernas y una estética que refleja la identidad: **geek, gamer, anime y rock**.
 
 ---
 
 ## Idea Principal
 
-**YeahShirts** no es solo una tienda ficticia. Es una experiencia visual y funcional pensada para demostrar mis habilidades en:
+**YeahShirts** Una tienda de camisetas. Es una experiencia visual y funcional pensada para demostrar mis habilidades en:
 
 - Desarrollo web con **React + Vite.js**
-- Integraación de estilos con **Bootstrap** y CSS personlizado
+- Integración de estilos con **Tailwind**
 - Manejo de rutas, componentes modulares y estado global
 - Diseño responsivo y coherente en todas las vistas
 
@@ -21,10 +21,12 @@ Además, todo el branding —incluyendo el **logo animado** y los diseños de la
 
 - React
 - Vite.js
-- Bootstrap + CSS custom
+- Tailwind Css
 - Context API para carrito global
 - React Router DOM
 - Diseño modular y escalable
+- React Bits
+- Framer Motion
 
 ---
 

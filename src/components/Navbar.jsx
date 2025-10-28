@@ -1,84 +1,103 @@
+import { useContext, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaUser, FaShoppingCart } from 'react-icons/fa';
-import { useContext, useEffect } from 'react';
 import { CartContext } from '../context/CartContext';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import { Collapse } from 'bootstrap'; // 👈 Importamos Collapse manualmente
 import Logo from '../assets/Logo.png';
 
 function Navbar() {
-    const { cartItems } = useContext(CartContext);
+    const { cartItems, toggleCart } = useContext(CartContext);
+    const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
-    // Cierra el menú hamburguesa al hacer clic en cualquier enlace
+    const toggleMenu = () => setIsOpen(!isOpen);
+    const closeMenu = () => setIsOpen(false);
+
     useEffect(() => {
-        const links = document.querySelectorAll('.navbar-nav .nav-link, .navbar-icons a');
-        const collapseEl = document.getElementById('navbarContent');
-        const bsCollapse = new Collapse(collapseEl, { toggle: false });
-
-        links.forEach(link => {
-        link.addEventListener('click', () => {
-            if (collapseEl.classList.contains('show')) {
-            bsCollapse.hide();
-            }
-        });
-        });
-
-        // Limpieza
-        return () => {
-        links.forEach(link => {
-            link.removeEventListener('click', () => {});
-        });
+        const handleScroll = () => {
+        setScrolled(window.scrollY > 50);
         };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4 py-3">
-        <div className="container-fluid">
+        <nav
+        className={`fixed top-0 left-0 w-full z-60 shadow-md transition duration-300 ${
+            scrolled ? 'bg-black/40 backdrop-blur-sm' : 'bg-black'
+        }`}
+        >
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             {/* Logo */}
-            <Link to="/" className="navbar-brand d-flex align-items-center">
-            <img
-                src={Logo}
-                alt="YeahShirts Logo"
-                style={{ height: '60px', marginRight: '10px' }}
-            />
-            <span className="fw-bold"></span>
+            <Link to="/" className="flex items-center gap-2" onClick={closeMenu}>
+            <img src={Logo} alt="YeahShirts Logo" className="h-12" />
+            <span className="font-bold text-xl"></span>
             </Link>
 
-            {/* Boton hamburguesa */}
+            {/*Categorías*/}
+            <div className="hidden lg:flex flex-1 justify-center items-center gap-6 text-lg">
+            <Link to="/anime" onClick={closeMenu} className="hover:text-pink-600 text-lg">Anime</Link>
+            <Link to="/rock" onClick={closeMenu} className="hover:text-pink-600 text-lg">Rock</Link>
+            <Link to="/tv" onClick={closeMenu} className="hover:text-pink-600 text-lg">TV</Link>
+            <Link to="/gamer" onClick={closeMenu} className="hover:text-pink-600 text-lg">Gamer</Link>
+            </div>
+
+            {/* Iconos */}
+            <div className="flex items-center gap-4">
+            {/* Hamburguesa */}
             <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarContent"
-            aria-controls="navbarContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
+                className="lg:hidden text-white focus:outline-none"
+                onClick={toggleMenu}
             >
-            <span className="navbar-toggler-icon"></span>
+                <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                >
+                <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4 6h16M4 12h16M4 18h16"
+                />
+                </svg>
             </button>
 
-            {/* Contenido colapsable */}
-            <div className="collapse navbar-collapse" id="navbarContent">
-            <div className="d-flex flex-column flex-lg-row justify-content-between align-items-center w-100 overflow-hidden gap-3 py-3 py-lg-0">
-                {/* Categorias */}
-                <div className="navbar-nav d-flex flex-column flex-lg-row gap-2 gap-lg-3 text-center text-lg-start">
-                <Link to="/anime" className="nav-link text-light">Anime</Link>
-                <Link to="/rock" className="nav-link text-light">Rock</Link>
-                <Link to="/tv" className="nav-link text-light">TV</Link>
-                <Link to="/gamer" className="nav-link text-light">Gamer</Link>
-                </div>
+            {/* Login */}
+            <Link to="/login" onClick={closeMenu}>
+                <FaUser />
+            </Link>
 
-                {/* Iconos */}
-                <div className="navbar-icons d-flex flex-column flex-lg-row align-items-center gap-2 gap-lg-3 mt-3 mt-lg-0">
-                <Link to="/login"><FaUser className="text-light" /></Link>
-                <Link to="/cart" className="text-light text-decoration-none d-flex align-items-center gap-2">
-                    <FaShoppingCart />
-                    <span>{cartItems.length} T-Shirts</span>
-                </Link>
-                </div>
+            {/* Carrito */}
+            <button
+                onClick={() => {
+                closeMenu();
+                toggleCart();
+                }}
+                className="relative flex items-center gap-2 hover:text-pink-500"
+            >
+                <FaShoppingCart />
+                <span>{cartItems.length} T-Shirts</span>
+                {cartItems.length > 0 && (
+                <span className="absolute -top-2 -right-3 bg-pink-600 text-white text-xs px-2 py-0.5 rounded-full">
+                    {cartItems.length}
+                </span>
+                )}
+            </button>
             </div>
-            </div>
+        </div>
+
+        {/* MENÚ MOBILE */}
+        <div
+            className={`flex-col lg:hidden items-center gap-6 ${
+            isOpen ? 'flex' : 'hidden'
+            } absolute top-full left-0 w-full bg-black/90 backdrop-blur-md px-6 py-4 transition duration-300`}
+        >
+            <Link to="/anime" onClick={closeMenu} className="hover:text-pink-600 text-lg">Anime</Link>
+            <Link to="/rock" onClick={closeMenu} className="hover:text-pink-600 text-lg">Rock</Link>
+            <Link to="/tv" onClick={closeMenu} className="hover:text-pink-600 text-lg">TV</Link>
+            <Link to="/gamer" onClick={closeMenu} className="hover:text-pink-600 text-lg">Gamer</Link>
         </div>
         </nav>
     );

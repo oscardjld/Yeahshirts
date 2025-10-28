@@ -36,33 +36,20 @@ import { motion } from 'framer-motion';
     };
 
     return (
-        <section className="bg-dark text-light py-5">
-        <div className="container">
-            <motion.h2
-            className="text-center mb-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            >
-            Lo que dicen nuestros clientes
-            </motion.h2>
-
-            <Slider {...settings}>
-            {testimonials.map((t, i) => (
-                <div key={i}>
-                <motion.div
-                    className="text-center px-4"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <p className="lead fst-italic">“{t.text}”</p>
-                    <h5 className="mt-3 fw-bold">{t.name}</h5>
-                </motion.div>
-                </div>
-            ))}
-            </Slider>
-        </div>
+        <section className="bg-pink-600 text-white py-10">
+            <div className="container mx-auto px-4">
+                <motion.h2 className="text-center mb-6 text-2xl font-bold">Lo que dicen nuestros clientes</motion.h2>
+                <Slider {...settings}>
+                {testimonials.map((t, i) => (
+                    <div key={i}>
+                    <motion.div className="text-center px-4">
+                        <p className="italic text-lg">“{t.text}”</p>
+                        <h5 className="mt-3 font-bold">{t.name}</h5>
+                    </motion.div>
+                    </div>
+                ))}
+                </Slider>
+            </div>
         </section>
     );
 }

@@ -3,18 +3,11 @@ import { products } from '../data/products';
 
 function Rock() {
     return (
-        <div className="container py-5">
-        <h2 className="text-light mb-4">Franelas Rock</h2>
-        <div className="row g-4">
+        <div className="bg-black text-white py-10 px-6 max-w-7xl mx-auto">
+        <h2 className="text-2xl font-bold mb-6">Franelas Rock</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {products.rock.map((product) => (
-            <div className="col-md-4" key={product.id}>
-                <ProductCard
-                id={product.id}
-                title={product.title}
-                image={product.image}
-                price={product.price}
-                />
-            </div>
+            <ProductCard key={product.id} product={product} />
             ))}
         </div>
         </div>

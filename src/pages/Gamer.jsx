@@ -1,24 +1,16 @@
-
 import ProductCard from '../components/ProductCard';
 import { products } from '../data/products';
 
 function Gamer() {
     return (
-        <div className="container py-5">
-        <h2 className="text-light mb-4">Franelas Gamer</h2>
-        <div className="row g-4">
+        <section className="bg-black text-white py-10 px-6 max-w-7xl mx-auto">
+        <h2 className="text-2xl font-bold mb-6">Franelas Gamer</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {products.gamer.map((product) => (
-            <div className="col-md-4" key={product.id}>
-                <ProductCard
-                id={product.id}
-                title={product.title}
-                image={product.image}
-                price={product.price}
-                />
-            </div>
+            <ProductCard key={product.id} product={product} />
             ))}
         </div>
-        </div>
+        </section>
     );
 }
 
